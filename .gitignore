@@ -1,0 +1,41 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Archives and compressed files
+*.zip
+*.rar
+*.7z
+
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Large local data files
+data/*.csv
+
+# Model artifacts
+# Keep the trained pipeline required by the app under version control.
+# Ignore any other generated model files unless they are intentionally tracked.
+notebooks/*.pkl
+!notebooks/credit_card_model.pkl
