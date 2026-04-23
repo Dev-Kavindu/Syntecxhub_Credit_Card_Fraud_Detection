@@ -1,33 +1,48 @@
 # Credit Card Fraud Detection
 
-Production-style fraud screening project built with Python, Scikit-Learn, Imbalanced-Learn, and Streamlit. The repository contains:
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Model-F7931E?logo=scikitlearn&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Active-success)
 
-- A full analysis and model-training notebook.
-- A trained pipeline export.
-- A Streamlit interface for interactive fraud prediction.
+An end-to-end fraud detection project that combines data exploration, model training, and interactive inference in a clean Streamlit interface.
 
-## 1. Project Summary
+## Overview
 
-This system predicts whether a payment transaction is likely to be fraudulent using a machine learning pipeline trained on transaction attributes such as:
+This project classifies financial transactions as Normal or Fraud using a Scikit-Learn pipeline trained on transaction behavior patterns.
 
-- Transaction type
-- Transaction amount
-- Origin and destination balances
-- Sender and receiver identifiers
+It includes:
 
-The Streamlit app is designed for quick manual checks, demonstrations, and educational deployment of a fraud detection workflow.
+- Exploratory analysis and training workflow in a notebook.
+- A memory-safe imbalanced-learning strategy for large datasets.
+- A Streamlit app for real-time prediction with confidence metrics.
 
-## 2. Key Features
+## Why This Project
 
-- End-to-end pipeline inference from a saved model.
-- Clean form-based input with sample transaction presets.
-- Manual Input mode for fully custom transaction entry.
-- Clear Form action to instantly reset all fields to manual defaults.
-- Probability-based output using model confidence and fraud probability.
-- User-friendly risk messaging for normal vs suspicious transactions.
-- Notebook workflow for exploration, training, and evaluation.
+- Demonstrates practical ML workflow from raw data to deployment-ready UI.
+- Handles class imbalance using under-sampling + SMOTE.
+- Provides user-friendly prediction UX suitable for demos and internship portfolios.
 
-## 3. Repository Structure
+## Feature Highlights
+
+- Real-time transaction fraud prediction.
+- Preset sample cards for fast demo scenarios.
+- Manual Input mode for custom transaction entry.
+- Clear Form button to reset inputs instantly.
+- Confidence Score and Fraud Probability display.
+- Clean, form-driven UI with technical preview table.
+
+## Tech Stack
+
+- Python
+- Pandas, NumPy
+- Scikit-Learn
+- Imbalanced-Learn
+- Matplotlib, Seaborn
+- Streamlit
+- Joblib
+
+## Project Structure
 
 ```text
 Credit_Card_Fraud_Detection/
@@ -39,72 +54,57 @@ Credit_Card_Fraud_Detection/
 |-- data/
 |   `-- AIML Dataset.csv
 `-- notebooks/
-    `-- Credit_Card_Fraud_Detection.ipynb
+    |-- Credit_Card_Fraud_Detection.ipynb
+    `-- credit_card_model.pkl   # generated after training
 ```
 
-## 4. Tech Stack
+## Quick Start
 
-- Python
-- Pandas, NumPy
-- Scikit-Learn
-- Imbalanced-Learn
-- Matplotlib, Seaborn
-- Streamlit
-- Joblib
-
-## 5. Setup Instructions
-
-### 5.1 Clone and open project
+1. Clone the repository.
 
 ```powershell
 git clone <your-repository-url>
 cd Credit_Card_Fraud_Detection
 ```
 
-### 5.2 Create and activate virtual environment (Windows)
+2. Create and activate virtual environment (Windows).
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 5.3 Install dependencies
+3. Install dependencies.
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-## 6. Train and Export Model
+4. Train and export the model.
 
-1. Open notebook [notebooks/Credit_Card_Fraud_Detection.ipynb](notebooks/Credit_Card_Fraud_Detection.ipynb).
-2. Run cells in order to load data, preprocess, train, and evaluate.
-3. Ensure model is exported as credit_card_model.pkl inside notebooks folder.
+- Open [notebooks/Credit_Card_Fraud_Detection.ipynb](notebooks/Credit_Card_Fraud_Detection.ipynb).
+- Run cells from top to bottom.
+- Ensure the model is saved as notebooks/credit_card_model.pkl.
 
-Expected model location for the app:
-
-- notebooks/credit_card_model.pkl
-
-## 7. Run the Streamlit App
+5. Run the Streamlit app.
 
 ```powershell
 streamlit run app.py
 ```
 
-Then open the local URL shown in your terminal, usually:
+Open the URL shown in terminal, usually http://localhost:8501.
 
-- http://localhost:8501
+## App Usage Flow
 
-### 7.1 App interaction flow
+1. Select a sample transaction card to auto-fill values.
+2. Select Manual Input to type values yourself.
+3. Edit fields and click Predict Now.
+4. Use Clear Form to return to manual defaults.
+5. Read result label, confidence, and fraud probability.
 
-1. Choose a preset from the sample dropdown to auto-fill the form.
-2. Choose Manual Input to type all values yourself.
-3. Your typed values are preserved while staying on the same selection.
-4. Use Clear Form to reset all fields back to Manual Input defaults.
-5. Click Predict Now to get classification, confidence, and fraud probability.
+## Model Input Schema
 
-## 8. Input Schema Expected by the Model
-
-The inference pipeline expects exactly these columns and order:
+The prediction pipeline expects this exact column order:
 
 ```python
 [
@@ -120,30 +120,30 @@ The inference pipeline expects exactly these columns and order:
 ]
 ```
 
-## 9. Troubleshooting
+## Troubleshooting
 
 ### Model file not found
 
-If the app shows a model loading error, confirm:
+If the app cannot load the model:
 
-- The file exists at notebooks/credit_card_model.pkl.
-- You launched Streamlit from the project root directory.
+- Confirm notebooks/credit_card_model.pkl exists.
+- Start Streamlit from the project root folder.
 
-### Memory error during training
+### MemoryError while training
 
-For very large imbalanced data, training may fail with MemoryError. Use a memory-safe strategy in the notebook:
+For very large and imbalanced data:
 
 - Under-sample majority class before SMOTE.
-- Use moderate SMOTE ratio instead of full balancing.
-- Reduce model complexity and parallel workers if needed.
+- Use moderate SMOTE ratio.
+- Reduce estimator count and n_jobs if RAM is limited.
 
-## 10. Future Improvements
+## Roadmap
 
-- Add threshold tuning for precision and recall trade-offs.
+- Add threshold tuning UI for precision/recall control.
 - Add model versioning and experiment tracking.
-- Add automated tests for app input validation and inference.
-- Add containerized deployment configuration.
+- Add automated tests for input validation and inference.
+- Add Docker support for easier deployment.
 
-## 11. Author
+## Author
 
 Kavindu Chamod
